@@ -39,3 +39,34 @@ def cmd_report(args: argparse.Namespace) -> int:
     # TODO: write the report CSVs into REPORTS_DIR
     print("report: not implemented yet", file=sys.stderr)
     return 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="ridehail", description="Ridehail Daily Close")
+    sub = parser.add_subparsers(dest="command", metavar="command")
+
+    p = sub.add_parser("close", help="run the full daily close (default)")
+    p.set_defaults(func=cmd_close)
+
+    p = sub.add_parser("load", help="load one trip file")
+    p.add_argument("path", type=Path, help="e.g. /data/incoming/trips_2026-10-19.csv")
+    p.set_defaults(func=cmd_load)
+
+    p = sub.add_parser("report", help="write the report CSVs")
+    p.set_defaults(func=cmd_report)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command is None:
+        args = parser.parse_args(["close"])
+    try:
+        return args.func(args)
+    except db.DatabaseError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        db.close()
