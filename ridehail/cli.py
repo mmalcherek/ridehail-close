@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from ridehail import db, load
+from ridehail import db, load, report
 
 DATA_DIR = Path("/data")
 REFERENCE_DIR = DATA_DIR / "reference"
@@ -17,27 +17,31 @@ def cmd_close(args: argparse.Namespace) -> int:
 
     # TODO: load REFERENCE_DIR / "cities.csv" and "drivers.csv"
     load.load_reference(REFERENCE_DIR)
+
     # TODO: load every INCOMING_DIR / "trips_*.csv", in file-name order,
-    #           printing one reconciliation line per file
+    #          printing one reconciliation line per file
     for path in sorted(INCOMING_DIR.glob("trips_*.csv")):
         load.load_trip_file(path)
+
     # TODO: write the reports into REPORTS_DIR
     #print("TODO reference data, trip files, reports")
+    report.write_reports(REPORTS_DIR)
     return 0
 
 
 def cmd_load(args: argparse.Namespace) -> int:
     # TODO: load a single trip file (args.path) under the same rules as close
-    #print(f"load: not implemented yet ({args.path})", file=sys.stderr)
     load.load_trip_file(Path(args.path))
+    #print(f"load: not implemented yet ({args.path})", file=sys.stderr)
     #return 1
     return 0
 
 
 def cmd_report(args: argparse.Namespace) -> int:
     # TODO: write the report CSVs into REPORTS_DIR
-    print("report: not implemented yet", file=sys.stderr)
-    return 1
+    #print("report: not implemented yet", file=sys.stderr)
+    report.write_reports(REPORTS_DIR)
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
