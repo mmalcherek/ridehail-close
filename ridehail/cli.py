@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from ridehail import db
+from ridehail import db, load
 
 DATA_DIR = Path("/data")
 REFERENCE_DIR = DATA_DIR / "reference"
@@ -16,8 +16,11 @@ def cmd_close(args: argparse.Namespace) -> int:
     print(f"schema {len(applied)} file{'s' if len(applied) != 1 else ''} applied")
 
     # TODO: load REFERENCE_DIR / "cities.csv" and "drivers.csv"
+    load.load_reference(REFERENCE_DIR)
     # TODO: load every INCOMING_DIR / "trips_*.csv", in file-name order,
     #           printing one reconciliation line per file
+    for path in sorted(INCOMING_DIR.glob("trips_*.csv")):
+        load.load_trip_file(path)
     # TODO: write the reports into REPORTS_DIR
     print("TODO reference data, trip files, reports")
     return 0
@@ -26,7 +29,10 @@ def cmd_close(args: argparse.Namespace) -> int:
 def cmd_load(args: argparse.Namespace) -> int:
     # TODO: load a single trip file (args.path) under the same rules as close
     print(f"load: not implemented yet ({args.path})", file=sys.stderr)
-    return 1
+    load.load_trip_file(Path(args.path))
+    #return 1
+    return 0
+
 
 
 def cmd_report(args: argparse.Namespace) -> int:
