@@ -22,17 +22,16 @@ def cmd_close(args: argparse.Namespace) -> int:
     for path in sorted(INCOMING_DIR.glob("trips_*.csv")):
         load.load_trip_file(path)
     # TODO: write the reports into REPORTS_DIR
-    print("TODO reference data, trip files, reports")
+    #print("TODO reference data, trip files, reports")
     return 0
 
 
 def cmd_load(args: argparse.Namespace) -> int:
     # TODO: load a single trip file (args.path) under the same rules as close
-    print(f"load: not implemented yet ({args.path})", file=sys.stderr)
+    #print(f"load: not implemented yet ({args.path})", file=sys.stderr)
     load.load_trip_file(Path(args.path))
     #return 1
     return 0
-
 
 
 def cmd_report(args: argparse.Namespace) -> int:
